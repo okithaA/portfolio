@@ -1,86 +1,57 @@
-import React from 'react'
-import Link from 'next/link'
+const cards = [
+  {
+    id: 1,
+    title: "Portfolio project",
+    description: "A short description about this project.",
+    image: "/portfolioImage.png",
+  },
+  {
+    id: 2,
+    title: "Project Two",
+    description: "Another project description goes here.",
+    image: "/portfolioImage.png",
+  },
+  {
+    id: 3,
+    title: "Project Three",
+    description: "Something interesting about this project.",
+    image: "/portfolioImage.png",
+  },
+];
 
-export default function Project() {
-
-    const projects = [
-        {
-            id: 1,
-            title: 'Portfolio Website',
-            description: 'A personal portfolio showcasing my work and skills.',
-            tech: 'Next.js, React, Tailwind CSS',
-            label: null,
-            link : '/'
-        },
-        {
-            id: 2,
-            title: 'DOALM7 Idea Platform',
-            description: "Designing a structured web platform where authenticated users can submit ,review, and refine ideas under defined ethical and governance constraints.",
-            tech: 'Node.js, Express, MongoDB',
-            label: null,
-            link : null
-        }, 
-        {
-            id: 3,
-            title: 'Is It Christmas?',
-            description: 'A playful web app that tells you whether it is Christmas based on the current date.',
-            tech: 'JavaScript, Vercel',
-            label: 'Demo',
-            link : 'https://isitchristmas-eight.vercel.app/'
-        },
-    ]
+export default function Cards() {
   return (
-    <div className="min-h-screen relative bg-white bg-cover bg-center bg-no-repeat px-6 py-12">
-          <h1 className="text-6xl font-sans text-black font-light p-8 mb-4">Projects</h1>
-    
-          <p className="p-4 font-mono max-w-3xl text-black">
-            Below are a few projects
-          </p>
-
-          <div className="max-w-3xl p-4 flex flex-wrap justify-center items-center gap-2">
-  {projects.map((item) => {
-    const Card = (
-      <div className="bg-white border border-gray-200 rounded-xl p-6 w-full sm:w-64 shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-2 text-center">
-          {item.title}
-          <span className="ml-1">{item.label}</span>
-        </h3>
-        <p className="text-sm text-gray-600 text-center">
-          {item.description}
-        </p>
-        <p className="text-sm text-gray-600 text-center">
-          {item.tech}
-        </p>
-      </div>
-    );
-
-    if (!item.link) {
-      return <div key={item.id}>{Card}</div>;
-    }
-
-    if (String(item.link).startsWith("http")) {
-      return (
-        <a
-          key={item.id}
-          href={item.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map((card) => (
+        <div
+          key={card.id}
+          className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
         >
-          {Card}
-        </a>
-      );
-    }
+          {/* Image */}
+          <div className="aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+            <img
+              src={card.image}
+              alt={card.title}
+              className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            />
+          </div>
 
-    return (
-      <Link key={item.id} href={item.link} className="block">
-        {Card}
-      </Link>
-    );
-  })}
-</div>
+          {/* Content */}
+          <div className="p-5">
+            <h2 className="text-xl font-semibold text-zinc-900 dark:text-white">
+              {card.title}
+            </h2>
 
+            <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              {card.description}
+            </p>
 
+            <button className="mt-5 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200">
+              View Project
+            </button>
+          </div>
+        </div>
+      ))}
     </div>
-  )
+  );
 }
