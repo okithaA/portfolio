@@ -2,7 +2,7 @@ import About from "./components/About";
 import ComIntro from "./components/ComIntro";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
-import Project from "./components/Project";
+//import Project from "./components/Project";
 import Qualifications from "./components/Qualifications";
 
 export default function Home() {
@@ -10,9 +10,9 @@ export default function Home() {
     <div className="bg-white">
       <Header />
       <main className="container">
-      <section id='projects' className="mt-8">
-          <Project />
-        </section>
+      //<section id='projects' className="mt-8">
+          //<Project />
+        //</section>
         <section id="about" className="mt-8">
           <About />
         </section>
