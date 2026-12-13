@@ -10,13 +10,13 @@ export default function Home() {
     <div className="bg-white">
       <Header />
       <main className="container">
-      <section id="about" className="mt-8">
+      <section id="about" className="mt-4">
           <About />
         </section>
-        <section className="mt-8">
+        <section className="mt-4">
            <ComIntro />
         </section>
-        <section id='qualifications' className="mt-8">
+        <section id='qualifications' className="mt-4">
           <Qualifications />
         </section>
       </main>
